@@ -4,7 +4,7 @@ const slugify = require("../utils/slugify");
 const CLIENT_URL =
   process.env.CLIENT_URL || "http://localhost:5173";
 
-const INVITATION_PATH = "/vantuyenthudiuwedding";
+const INVITATION_PATH = "/vantuyenthudieuwedding";
 
 const createUniqueSlug = async (name, excludeId = null) => {
   const baseSlug = slugify(name);

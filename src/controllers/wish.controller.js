@@ -7,10 +7,10 @@ const Guest = require("../models/Guest");
 // ======================================
 exports.createWish = async (req, res) => {
   try {
-    const slug =
-      typeof req.body.slug === "string"
-        ? req.body.slug.trim()
-        : "";
+    const guestName =
+      typeof req.body.guestName === "string"
+        ? req.body.guestName.trim()
+        : "Bạn";
 
     const message =
       typeof req.body.message === "string"
@@ -38,27 +38,9 @@ exports.createWish = async (req, res) => {
       });
     }
 
-    let guestId = null;
-    let guestName = "Bạn";
-
-    // Có slug thì tìm khách trong MongoDB
-    if (slug) {
-      const guest = await Guest.findOne({ slug });
-
-      if (!guest) {
-        return res.status(404).json({
-          success: false,
-          message: "Không tìm thấy thông tin khách mời",
-        });
-      }
-
-      guestId = guest._id;
-      guestName = guest.name;
-    }
-
     const wish = await Wish.create({
-      guestId,
-      guestName,
+      guestId: null,
+      guestName: guestName || "Bạn",
       message,
     });
 
